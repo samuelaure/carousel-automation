@@ -1,10 +1,22 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
+import { SlideContent } from "../schemas/payload";
 
-export const CoverSlide: React.FC = () => {
+interface CoverSlideProps {
+    slide: SlideContent;
+}
+
+export const CoverSlide: React.FC<CoverSlideProps> = ({ slide }) => {
     return (
-        <AbsoluteFill className="bg-blue-500 flex items-center justify-center">
-            <h1 className="text-white text-9xl font-bold font-sans">Title slide</h1>
+        <AbsoluteFill className="bg-[var(--color-primary)] text-[var(--color-background)] flex flex-col items-center justify-center p-20 text-center">
+            <h1 className="text-8xl font-black mb-8 leading-tight tracking-tight uppercase">
+                {slide.title}
+            </h1>
+            {slide.content && (
+                <p className="text-4xl font-medium mt-6 opacity-90 max-w-4xl leading-snug">
+                    {slide.content}
+                </p>
+            )}
         </AbsoluteFill>
     );
 };

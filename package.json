@@ -8,12 +8,13 @@
     },
     "license": "Proprietary",
     "scripts": {
-        "start": "remotion studio src/index.tsx",
-        "build": "remotion render src/index.tsx",
+        "start": "remotion studio src/studio.tsx",
+        "build": "remotion render src/studio.tsx",
         "test": "echo \"Error: no test specified\" && exit 1",
         "lint": "eslint src --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
         "format": "prettier --write \"src/**/*.{ts,tsx}\"",
-        "dev": "npm run start"
+        "dev": "npm run start",
+        "test:headless": "node --loader ts-node/esm src/test.ts"
     },
     "engines": {
         "node": ">=20.0.0"
@@ -22,6 +23,7 @@
         "@remotion/cli": "4.0.419",
         "@remotion/google-fonts": "4.0.419",
         "@remotion/player": "4.0.419",
+        "@remotion/renderer": "^4.0.419",
         "@remotion/tailwind": "^4.0.419",
         "react": "^19.0.0",
         "react-dom": "^19.0.0",
@@ -35,6 +37,7 @@
         "autoprefixer": "^10.4.19",
         "postcss": "^8.4.38",
         "tailwindcss": "3.4.17",
-        "typescript": "^5.4.5"
+        "ts-node": "^10.9.2",
+        "typescript": "^5.9.3"
     }
 }

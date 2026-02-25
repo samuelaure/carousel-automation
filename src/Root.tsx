@@ -1,6 +1,6 @@
 import React from "react";
 import { Composition } from "remotion";
-import { CarouselComposition } from "./templates/CarouselComposition";
+import { CarouselView } from "./templates/CarouselView";
 import { CarouselPayload } from "./schemas/payload";
 import "./styles/globals.css";
 
@@ -52,18 +52,19 @@ const mockPayload: CarouselPayload = {
     ],
 };
 
-export const RemotionRoot: React.FC = () => {
+export const RemotionRoot: React.FC<{ payload?: CarouselPayload }> = ({ payload }) => {
+    const currentPayload = payload || mockPayload;
     return (
         <>
             <Composition
                 id="Carousel"
-                component={CarouselComposition}
-                durationInFrames={mockPayload.slides.length}
+                component={CarouselView}
+                durationInFrames={currentPayload.slides.length}
                 fps={30}
                 width={1080}
                 height={1440}
                 defaultProps={{
-                    payload: mockPayload,
+                    payload: currentPayload,
                 }}
             />
         </>
