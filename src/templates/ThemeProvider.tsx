@@ -1,4 +1,5 @@
 import React, { createContext, useContext, ReactNode } from "react";
+import { AbsoluteFill } from "remotion";
 import { BrandTheme } from "../schemas/payload";
 
 const ThemeContext = createContext<BrandTheme | null>(null);
@@ -24,14 +25,22 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ theme, children })
         "--color-text": theme.colors.text,
         "--color-accent": theme.colors.accent,
         "--font-family": `"${theme.typography.fontFamily}", sans-serif`,
+        "--font-family-secondary": theme.typography.secondaryFontFamily ? `"${theme.typography.secondaryFontFamily}", sans-serif` : `"${theme.typography.fontFamily}", sans-serif`,
         fontFamily: "var(--font-family)",
     } as React.CSSProperties;
 
     return (
         <ThemeContext.Provider value={theme}>
-            <div style={style} className="w-full h-full bg-[var(--color-background)] text-[var(--color-text)] flex flex-col items-center justify-center p-16">
+            <AbsoluteFill
+                style={{
+                    ...style,
+                    backgroundColor: theme.colors.background,
+                    color: theme.colors.text
+                }}
+                className="flex flex-col items-center justify-center overflow-hidden"
+            >
                 {children}
-            </div>
+            </AbsoluteFill>
         </ThemeContext.Provider>
     );
 };

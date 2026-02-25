@@ -5,44 +5,46 @@ import { useTheme } from "../templates/ThemeProvider";
 export const FontLoader: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     const { typography } = useTheme();
     const [fontLoaded, setFontLoaded] = useState(false);
-    const [handle] = useState(() => delayRender("Loading font"));
+    const [handle] = useState(() => delayRender("Loading fonts"));
 
     useEffect(() => {
-        const loadDynamicFont = async () => {
+        const loadFonts = async () => {
             try {
-                // Try dynamic import from @remotion/google-fonts
-                const fontModule = await import(`@remotion/google-fonts/${typography.fontFamily.replace(/ /g, "")}`);
+                const fontsToLoad = [
+                    { family: typography.fontFamily, weights: typography.weights },
+                    ...(typography.secondaryFontFamily
+                        ? [{ family: typography.secondaryFontFamily, weights: typography.secondaryWeights || [400] }]
+                        : [])
+                ];
 
-                if (fontModule && fontModule.loadFont) {
-                    fontModule.loadFont();
-                    // Wait a tick for fonts to be registered
-                    await document.fonts.ready;
-                }
+                await Promise.all(fontsToLoad.map(async (font) => {
+                    try {
+                        const fontModule = await import(`@remotion/google-fonts/${font.family.replace(/ /g, "")}`);
+                        if (fontModule && fontModule.loadFont) {
+                            fontModule.loadFont();
+                        }
+                    } catch (err) {
+                        console.warn(`Font ${font.family} not found in @remotion/google-fonts. Injecting via CSS.`);
+                        const fontName = font.family.replace(/ /g, "+");
+                        const weights = font.weights.join(";");
+                        const url = `https://fonts.googleapis.com/css2?family=${fontName}:wght@${weights}&display=swap`;
+
+                        const link = document.createElement("link");
+                        link.href = url;
+                        link.rel = "stylesheet";
+                        document.head.appendChild(link);
+                    }
+                }));
+
+                await document.fonts.ready;
                 setFontLoaded(true);
                 continueRender(handle);
             } catch (err) {
-                console.warn(`Font ${typography.fontFamily} not found in @remotion/google-fonts. Falling back to CSS injection.`);
-                // Fallback to standard CSS link injection if package doesn't have it
-                try {
-                    const fontName = typography.fontFamily.replace(/ /g, "+");
-                    const weights = typography.weights.join(";");
-                    const url = `https://fonts.googleapis.com/css2?family=${fontName}:wght@${weights}&display=swap`;
-
-                    const link = document.createElement("link");
-                    link.href = url;
-                    link.rel = "stylesheet";
-                    document.head.appendChild(link);
-
-                    await document.fonts.ready;
-                    setFontLoaded(true);
-                    continueRender(handle);
-                } catch (fallbackErr) {
-                    cancelRender(fallbackErr as Error);
-                }
+                cancelRender(err as Error);
             }
         };
 
-        loadDynamicFont();
+        loadFonts();
     }, [handle, typography]);
 
     if (!fontLoaded) {
