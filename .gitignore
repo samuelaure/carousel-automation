@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# System
+.DS_Store
+Thumbs.db
+*.log
+
+# Remotion/Next/Output
+out/
+build/
+dist/
+.remotion/
+
+# Agent
+.agent/
+.agents/
+_agent/
+_agents/
+*.log
