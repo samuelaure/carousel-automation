@@ -14,17 +14,22 @@
         "lint": "eslint src --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
         "format": "prettier --write \"src/**/*.{ts,tsx}\"",
         "dev": "npm run start",
-        "test:headless": "node --loader ts-node/esm src/test.ts"
+        "test:headless": "node --loader ts-node/esm src/test.ts",
+        "publish": "node --loader ts-node/esm src/publish.ts"
     },
     "engines": {
         "node": ">=20.0.0"
     },
     "dependencies": {
+        "@aws-sdk/client-s3": "^3.997.0",
         "@remotion/cli": "4.0.419",
         "@remotion/google-fonts": "4.0.419",
         "@remotion/player": "4.0.419",
         "@remotion/renderer": "^4.0.419",
         "@remotion/tailwind": "^4.0.419",
+        "axios": "^1.13.5",
+        "dotenv": "^17.3.1",
+        "mime-types": "^3.0.2",
         "react": "^19.0.0",
         "react-dom": "^19.0.0",
         "remotion": "4.0.419",
