@@ -12,8 +12,10 @@ export const BrandThemeSchema = z.object({
         accent: z.string(),
     }),
     typography: z.object({
-        fontFamily: z.string(),
+        fontFamily: z.string(), // Primay font (Headings)
         weights: z.array(z.number()),
+        secondaryFontFamily: z.string().optional(), // Second font (Body) 
+        secondaryWeights: z.array(z.number()).optional(),
     }),
     assets: z.object({
         logoUrl: z.string().optional(),
