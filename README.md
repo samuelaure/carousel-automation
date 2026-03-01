@@ -1,4 +1,4 @@
-# Carrousel Automation
+# Carousel Automation
 
 ## Description
 A highly stable, fast, and generic headless carousel generator designed specifically for seamless integration into `flownaŭ`. It generates image sequences (carousels) based on an injected JSON schema, utilizing React components as templates.
