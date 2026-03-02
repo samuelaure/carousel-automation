@@ -6,24 +6,45 @@ import "./styles/globals.css";
 
 const baseSlides = [
   {
-    id: "slide-1",
-    title: "LA FAMILIA: VALOR SUPREMO Y LEGADO",
-    content: "El eje gravitacional que sostiene el orden del mundo.",
+    id: "0",
+    title: "¿Conoces tus valores personales?",
     layoutType: "cover" as const,
   },
   {
-    id: "slide-2",
-    title: "NO SOY UN INDIVIDUO AISLADO",
-    content:
-      "Soy la epopeya de la sangre; el resultado de milenios de resistencia y sacrificio.",
-    layoutType: "content" as const,
+    id: "1",
+    content: "La vida de muchas maneras no tiene sentido, pero...",
   },
   {
-    id: "slide-9",
-    title: "LA FAMILIA ES EL ORIGEN Y EL FIN",
-    content:
-      "El valor supremo que otorga significado cósmico a nuestra existencia.",
-    layoutType: "outro" as const,
+    id: "2",
+    title: "¿Qué sentido le das tú a la vida?",
+  },
+  {
+    id: "3",
+    title: "¿Por qué decides lo que decides?\n\n¿Por qué vives como vives?\n\n¿Para qué te levantas cada día?",
+  },
+  {
+    id: "4",
+    content: "No todo tiene que tener sentido, pero nuestra naturaleza como humanos no nos permite vivir por inercia...",
+  },
+  {
+    id: "5",
+    title: "Somos inteligentes, capaces y con un poder creador impresionante",
+    content: "Si no lo usamos creativamente, se vuelve destructivo",
+  },
+  {
+    id: "6",
+    title: "Entonces...",
+    content: "¿Qué define nuestras acciones?\n¿Qué canaliza nuestra creatividad?",
+  },
+  {
+    id: "7",
+    title: "¿Sobrevivir cada día?",
+    content: "Sí, pero seguimos siendo más que eso...",
+  },
+  {
+    id: "8",
+    title: "¿Qué te hace sentir digno? ¿Virtuoso?\n\n¿Qué te hace decir...?",
+    content: "Estoy de verdad viviendo mi vida",
   },
 ];
 
