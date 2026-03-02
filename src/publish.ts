@@ -64,7 +64,7 @@ async function waitForProcessing(containerId: string) {
 }
 
 async function publish() {
-    const outputDir = path.resolve(__dirname, "../output-carousel");
+    const outputDir = path.resolve(__dirname, "../output-growth-engine-dark");
     const frames = fs.readdirSync(outputDir)
         .filter(f => f.endsWith(".jpeg"))
         .sort((a, b) => {
@@ -104,7 +104,7 @@ async function publish() {
         params: {
             media_type: "CAROUSEL",
             children: containerIds.join(","),
-            caption: "El Fuego Inextinguible\nLa familia no es una opción. Es el fuego que nunca se apaga. 🔥\n\n#ElFuegoInextinguible #FamiliaPrimero #LegadoEterno #SangreYFuego #Trascendencia",
+            caption: "Si quieres probarlo en tu negocio, escríbeme al privado...",
             access_token: config.IG_TOKEN,
         }
     });
