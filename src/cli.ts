@@ -56,23 +56,9 @@ async function run() {
     slides: [
       {
         id: "1",
-        title: "LA FAMILIA: VALOR SUPREMO Y LEGADO",
-        content: "El eje gravitacional que sostiene el orden del mundo.",
+        title: "¿Qué hábito tienes y que tus hijos van a copiar aunque no quieras?",
+        content: "Monólogo",
         layoutType: "cover" as const,
-      },
-      {
-        id: "2",
-        title: "NO SOY UN INDIVIDUO AISLADO",
-        content:
-          "Soy la epopeya de la sangre; el resultado de milenios de resistencia y sacrificio.",
-        layoutType: "content" as const,
-      },
-      {
-        id: "9",
-        title: "LA FAMILIA ES EL ORIGEN Y EL FIN",
-        content:
-          "El valor supremo que otorga significado cósmico a nuestra existencia.",
-        layoutType: "outro" as const,
       },
     ],
   };
