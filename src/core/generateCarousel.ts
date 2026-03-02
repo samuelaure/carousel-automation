@@ -55,16 +55,32 @@ export async function generateCarousel(
         onFrameUpdate: (f) => console.log(`Rendered frame ${f}`),
     });
 
-    // 6. Return paths and normalize naming
-    // Remotion may use different prefixes; we normalize to frame-{index}.jpeg
+    // 6. Normalize naming
+    // Remotion pads filenames based on the total number of frames (e.g., element-00.jpeg)
+    const files = fs.readdirSync(outputDirectory);
     const finalPaths: string[] = [];
+
     for (let i = 0; i < validatedPayload.slides.length; i++) {
-        const expectedRemotionName = `element-${i}.jpeg`;
-        const targetName = `frame-${i}.jpeg`;
-        const oldPath = path.join(outputDirectory, expectedRemotionName);
+        // Find the file that Remotion generated for this frame
+        // It usually starts with 'element-' or other prefixes depending on Remotion version,
+        // but renderFrames default is 'element-' or 'frame-'. 
+        // We look for any file ending in -{index}.jpeg with possible padding.
+        const paddedIndex = i.toString().padStart(Math.max(2, validatedPayload.slides.length.toString().length), '0');
+        const possibleNames = [`element-${i}.jpeg`, `element-${paddedIndex}.jpeg`, `frame-${i}.jpeg`, `frame-${paddedIndex}.jpeg`];
+
+        let foundFile = "";
+        for (const name of possibleNames) {
+            if (fs.existsSync(path.join(outputDirectory, name))) {
+                foundFile = name;
+                break;
+            }
+        }
+
+        const targetName = `slide-${i + 1}.jpeg`; // More user friendly: slide-1.jpeg
         const newPath = path.join(outputDirectory, targetName);
 
-        if (fs.existsSync(oldPath)) {
+        if (foundFile) {
+            const oldPath = path.join(outputDirectory, foundFile);
             fs.renameSync(oldPath, newPath);
         }
         finalPaths.push(newPath);
