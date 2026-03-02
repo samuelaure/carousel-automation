@@ -25,7 +25,7 @@ export type BrandTheme = z.infer<typeof BrandThemeSchema>;
 
 export const SlideContentSchema = z.object({
     id: z.string(),
-    title: z.string(),
+    title: z.string().optional(),
     content: z.string().optional(),
     imageUrl: z.string().optional(),
     layoutType: z.enum(["cover", "content", "outro"]).optional(),
