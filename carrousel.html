@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carousel Automation – 6 Automatizaciones</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f8f4e8;
+    --primary: #222222;
+    --secondary: #333333;
+    --text: #333333;
+    --accent: #222222;
+    --slide-w: 1080px;
+    --slide-h: 1440px;
+  }
+
+  body {
+    background: #e8e4d8;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 32px 16px 60px;
+  }
+
+  h1.page-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 28px;
+  }
+
+  /* === CAROUSEL WRAPPER === */
+  .carousel-viewport {
+    width: var(--slide-w);
+    max-width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .carousel-track {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+  }
+
+  /* === SLIDE BASE === */
+  .slide {
+    flex: 0 0 var(--slide-w);
+    width: var(--slide-w);
+    height: var(--slide-h);
+    max-width: 100vw;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 120px 100px;
+  }
+
+  /* === BRANDING STRIP === */
+  .slide::after {
+    content: 'Carousel naŭtomation';
+    position: absolute;
+    bottom: 24px;
+    right: 32px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(34,34,34,0.3);
+  }
+
+  /* === SLIDE NUMBER === */
+  .slide-num {
+    position: absolute;
+    top: 28px;
+    left: 70px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(34,34,34,0.35);
+  }
+
+  /* decorative diagonal */
+  .slide .deco-line {
+    position: absolute;
+    right: -60px;
+    bottom: -60px;
+    width: 340px;
+    height: 340px;
+    border: 2px solid rgba(34,34,34,0.06);
+    transform: rotate(30deg);
+    border-radius: 4px;
+    pointer-events: none;
+  }
+  .slide .deco-line2 {
+    position: absolute;
+    right: -40px;
+    bottom: -40px;
+    width: 260px;
+    height: 260px;
+    border: 2px solid rgba(34,34,34,0.04);
+    transform: rotate(15deg);
+    border-radius: 4px;
+    pointer-events: none;
+  }
+
+  /* ===== SLIDE 1 – COVER ===== */
+  .slide-1 {
+    background: #222222;
+    justify-content: flex-end;
+    padding-bottom: 80px;
+  }
+  .slide-1::after { color: rgba(255,255,255,0.2); }
+  .slide-1 .slide-num { color: rgba(255,255,255,0.25); }
+  .slide-1 .deco-line { border-color: rgba(255,255,255,0.04); }
+  .slide-1 .deco-line2 { border-color: rgba(255,255,255,0.03); }
+
+  .slide-1 .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #f8f4e8;
+    opacity: 0.5;
+    margin-bottom: 24px;
+  }
+  .slide-1 h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(80px, 9vw, 110px);
+    line-height: 1.0;
+    color: #f8f4e8;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    max-width: 800px;
+  }
+  .slide-1 h2 span {
+    display: block;
+    color: #f8f4e8;
+    opacity: 0.35;
+  }
+  .slide-1 .tag {
+    margin-top: 36px;
+    display: inline-block;
+    border: 1px solid rgba(248,244,232,0.25);
+    padding: 8px 20px;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #f8f4e8;
+    opacity: 0.7;
+  }
+
+  /* big number bg for cover */
+  .slide-1 .bg-number {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 360px;
+    line-height: 1;
+    color: rgba(255,255,255,0.03);
+    font-weight: 700;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ===== SLIDE 2 – TEASER ===== */
+  .slide-2 {
+    background: var(--bg);
+    justify-content: center;
+  }
+  .slide-2 .big-quote {
+    font-family: 'Oswald', sans-serif;
+    font-size: 100px;
+    color: rgba(34,34,34,0.06);
+    line-height: 1;
+    position: absolute;
+    top: 30px;
+    left: 50px;
+  }
+  .slide-2 .label {
+    font-size: 16px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(34,34,34,0.4);
+    margin-bottom: 32px;
+  }
+  .slide-2 h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 72px;
+    line-height: 1.1;
+    color: var(--primary);
+    text-transform: uppercase;
+    max-width: 800px;
+  }
+  .slide-2 h2 em {
+    font-style: normal;
+    -webkit-text-stroke: 1.5px #222;
+    color: transparent;
+  }
+  .slide-2 .sub {
+    margin-top: 28px;
+    font-size: 16px;
+    color: var(--secondary);
+    opacity: 0.7;
+    max-width: 480px;
+    line-height: 1.6;
+  }
+
+  /* ===== SLIDES 3,4,7,8,9,10 – AUTOMATION CARDS ===== */
+  .slide-auto {
+    background: var(--bg);
+  }
+  .slide-auto .auto-number {
+    font-family: 'Oswald', sans-serif;
+    font-size: 200px;
+    line-height: 1;
+    color: rgba(34,34,34,0.05);
+    position: absolute;
+    right: 40px;
+    bottom: -20px;
+    font-weight: 700;
+    pointer-events: none;
+  }
+  .slide-auto .pill {
+    background: #222;
+    color: #f8f4e8;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    display: inline-block;
+    margin-bottom: 48px;
+  }
+  .slide-auto h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(66px, 7vw, 84px);
+    line-height: 1.05;
+    color: var(--primary);
+    text-transform: uppercase;
+    max-width: 800px;
+    margin-bottom: 36px;
+  }
+  .slide-auto p {
+    font-size: 24px;
+    line-height: 1.7;
+    color: var(--text);
+    max-width: 800px;
+    opacity: 0.8;
+  }
+  .slide-auto .icon-row {
+    margin-top: 36px;
+    display: flex;
+    gap: 12px;
+  }
+  .slide-auto .icon-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(34,34,34,0.15);
+    padding: 8px 16px;
+    font-size: 13px;
+    color: var(--secondary);
+    opacity: 0.8;
+  }
+  .slide-auto .icon-chip svg {
+    width: 14px;
+    height: 14px;
+    opacity: 0.6;
+  }
+
+  /* ===== SLIDE 5 – INTERLUDE DARK ===== */
+  .slide-5 {
+    background: #222;
+    justify-content: center;
+  }
+  .slide-5::after { color: rgba(255,255,255,0.18); }
+  .slide-5 .slide-num { color: rgba(255,255,255,0.2); }
+  .slide-5 .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(248,244,232,0.4);
+    margin-bottom: 24px;
+  }
+  .slide-5 h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 84px;
+    text-transform: uppercase;
+    color: #f8f4e8;
+    line-height: 1.0;
+    max-width: 800px;
+  }
+  .slide-5 h2 em {
+    font-style: normal;
+    -webkit-text-stroke: 1px #f8f4e8;
+    color: transparent;
+  }
+
+  /* ===== SLIDE 6 – PHILOSOPHY ===== */
+  .slide-6 {
+    background: var(--bg);
+    justify-content: center;
+  }
+  .slide-6 .vertical-line {
+    position: absolute;
+    left: 70px;
+    top: 20%;
+    bottom: 20%;
+    width: 2px;
+    background: #222;
+    opacity: 0.12;
+  }
+  .slide-6 .label {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(34,34,34,0.4);
+    margin-bottom: 24px;
+  }
+  .slide-6 blockquote {
+    font-family: 'Oswald', sans-serif;
+    font-size: 36px;
+    line-height: 1.25;
+    text-transform: uppercase;
+    color: var(--primary);
+    max-width: 620px;
+    margin-bottom: 28px;
+  }
+  .slide-6 p {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--text);
+    max-width: 580px;
+    opacity: 0.75;
+  }
+
+  /* ===== SLIDE 11 – TRANSITION ===== */
+  .slide-11 {
+    background: #222;
+    justify-content: center;
+  }
+  .slide-11::after { color: rgba(255,255,255,0.18); }
+  .slide-11 .slide-num { color: rgba(255,255,255,0.2); }
+  .slide-11 .deco-line { border-color: rgba(255,255,255,0.04); }
+  .slide-11 .deco-line2 { border-color: rgba(255,255,255,0.03); }
+  .slide-11 .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(248,244,232,0.4);
+    margin-bottom: 24px;
+  }
+  .slide-11 h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 58px;
+    text-transform: uppercase;
+    color: #f8f4e8;
+    line-height: 1.05;
+    max-width: 580px;
+  }
+  .slide-11 h2 span {
+    opacity: 0.3;
+  }
+
+  /* ===== SLIDE 12 – CTA ===== */
+  .slide-12 {
+    background: var(--bg);
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  .slide-12 .label {
+    font-size: 18px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(34,34,34,0.4);
+    margin-bottom: 40px;
+  }
+  .slide-12 h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(66px, 7vw, 96px);
+    line-height: 1.05;
+    text-transform: uppercase;
+    color: var(--primary);
+    max-width: 880px;
+    margin-bottom: 48px;
+  }
+  .slide-12 h2 em {
+    font-style: normal;
+    -webkit-text-stroke: 1.5px #222;
+    color: transparent;
+  }
+  .slide-12 .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 440px;
+  }
+  .slide-12 .option {
+    border: 1.5px solid rgba(34,34,34,0.2);
+    padding: 14px 28px;
+    font-size: 15px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+  }
+  .slide-12 .option .opt-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 20px;
+    color: rgba(34,34,34,0.25);
+    min-width: 28px;
+  }
+
+  /* ===== NAVIGATION ===== */
+  .nav-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .nav-btn {
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid rgba(34,34,34,0.25);
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, border-color 0.2s;
+    color: #333;
+  }
+  .nav-btn:hover { background: #222; color: #f8f4e8; border-color: #222; }
+  .nav-btn svg { width: 18px; height: 18px; }
+
+  .progress-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(34,34,34,0.2);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .dot.active {
+    width: 20px;
+    border-radius: 3px;
+    background: #222;
+  }
+
+  /* ===== DOWNLOAD PANEL ===== */
+  .dl-panel {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .dl-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .dl-btn {
+    height: 42px;
+    padding: 0 22px;
+    background: #222;
+    color: #f8f4e8;
+    border: none;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: opacity 0.2s;
+  }
+  .dl-btn:hover { opacity: 0.75; }
+  .dl-btn.outline {
+    background: transparent;
+    color: #222;
+    border: 1.5px solid rgba(34,34,34,0.3);
+  }
+  .dl-btn.outline:hover { background: #222; color: #f8f4e8; border-color: #222; }
+
+  #dl-status {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: rgba(34,34,34,0.5);
+    min-height: 18px;
+  }
+
+  /* progress bar for download */
+  #dl-progress-wrap {
+    display: none;
+    width: 260px;
+    height: 2px;
+    background: rgba(34,34,34,0.1);
+    position: relative;
+  }
+  #dl-progress-bar {
+    height: 2px;
+    background: #222;
+    width: 0%;
+    transition: width 0.2s;
+  }
+
+  /* ===== AUTOMATION TRACKER ===== */
+  .auto-tracker {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    z-index: 50;
+    pointer-events: none;
+  }
+  .tracker-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--primary);
+    opacity: 0;
+    transform: translateX(15px);
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .tracker-item.visible {
+    opacity: 0.35;
+    transform: translateX(0);
+  }
+  
+  .visible-all .tracker-item.visible {
+    opacity: 0.35;
+    transform: translateX(0);
+  }
+
+  .tracker-item .dot-ind {
+    width: 4px;
+    height: 4px;
+    background: currentColor;
+    border-radius: 50%;
+  }
+  
+  /* Adapt to dark slides */
+  .auto-tracker.is-dark .tracker-item {
+    color: #f8f4e8;
+  }
+
+  /* Responsive tweaks */
+  @media (max-width: 1100px) {
+    :root { 
+      --slide-w: 80vw; 
+      --slide-h: calc(80vw * 1.33); 
+    }
+    .slide { padding: 48px 50px; }
+    .slide-1 h2 { font-size: clamp(48px, 6vw, 70px); }
+    .slide-auto h2 { font-size: clamp(38px, 5vw, 60px); }
+    .slide-12 h2 { font-size: clamp(38px, 5vw, 60px); }
+  }
+
+  @media (max-width: 600px) {
+    :root { 
+        --slide-w: 95vw; 
+        --slide-h: calc(95vw * 1.33); 
+    }
+    .slide { padding: 36px 28px; }
+    .slide-1 h2 { font-size: 38px; }
+    .slide-auto h2 { font-size: 32px; }
+    .slide-12 h2 { font-size: 32px; }
+    .auto-tracker { top: 20px; right: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<p class="page-title">Carousel Automation · Instagram Growth Series</p>
+
+<div class="carousel-viewport" id="viewport">
+  <!-- Automation Tracker -->
+  <div class="auto-tracker" id="tracker-list">
+    <div class="tracker-item" data-index="2">01. Contenido <div class="dot-ind"></div></div>
+    <div class="tracker-item" data-index="3">02. Interacciones <div class="dot-ind"></div></div>
+    <div class="tracker-item" data-index="5">03. Comentarios <div class="dot-ind"></div></div>
+    <div class="tracker-item" data-index="6">04. Bienvenida <div class="dot-ind"></div></div>
+    <div class="tracker-item" data-index="7">05. Ice-breaker <div class="dot-ind"></div></div>
+    <div class="tracker-item" data-index="8">06. Conversaciones <div class="dot-ind"></div></div>
+  </div>
+
+  <div class="carousel-track" id="track">
+
+    <!-- SLIDE 1 -->
+    <div class="slide slide-1" data-slide="1">
+      <div class="slide-num">01 / 10</div>
+      <div class="bg-number">6</div>
+      <div class="deco-line"></div>
+      <div class="deco-line2"></div>
+      <div class="eyebrow">Instagram Growth</div>
+      <h2>6 Automatizaciones<span>para crecer en</span>Instagram</h2>
+      <div class="tag">Top 6 · 2026</div>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="slide slide-2" data-slide="2">
+      <div class="slide-num">02 / 10</div>
+      <div class="deco-line"></div>
+      <div class="deco-line2"></div>
+      <div class="big-quote">"</div>
+      <div class="label">La Primera</div>
+      <h2>Esta no es mi favorita</h2>
+      <h2>... pero es un <em>MUST HAVE</em></h2>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="slide slide-auto slide-3" data-slide="3">
+      <div class="slide-num">03 / 10</div>
+      <div class="auto-number">1</div>
+      <div class="deco-line"></div>
+      <div class="pill">Automatización #1</div>
+      <h2>Contenido</h2>
+      <p>Crea y publica contenido en automático. Úsalo para complementar tu contenido, para asegurar la constancia de publicaciones y cubrir la cuota diaria que pide el algoritmo.</p>
+      <div class="icon-row">
+        <div class="icon-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Publicación automática
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4 -->
+    <div class="slide slide-auto slide-4" data-slide="4">
+      <div class="slide-num">04 / 10</div>
+      <div class="auto-number">2</div>
+      <div class="deco-line"></div>
+      <div class="pill">Automatización #2</div>
+      <h2>Interacciones</h2>
+      <p>Hablo de comentarios, DMs y menciones en stories... Piénsalo como tu recepcionista que responde de inmediato, mantiene a la espera mientras te desocupas e incluso puede atender solicitudes simples sin ocuparte.</p>
+      <div class="icon-row">
+        <div class="icon-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Respuestas inmediatas
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 5 -->
+    <div class="slide slide-5" data-slide="5">
+      <div class="slide-num">05 / 10</div>
+      <div class="deco-line" style="border-color:rgba(255,255,255,0.04)"></div>
+      <div class="deco-line2" style="border-color:rgba(255,255,255,0.03)"></div>
+      <div class="eyebrow">Una nota importante</div>
+      <h2 style="font-size: 52px; margin-bottom: 24px;">Antes de pasar a mis <em>favoritas</em>...</h2>
+      <p style="color: #f8f4e8; opacity: 0.8; font-size: 18px; line-height: 1.7; max-width: 620px;">
+        <strong>"Las automatizaciones son herramientas, no reemplazo."</strong><br><br>
+        Especialmente en marcas personales. Úsalas para apalancar tu esfuerzo y darte libertad, permitiéndote servir mejor a tu audiencia con atención inmediata sin sacrificar tu esencia... <strong>pero recuerda, que las personas quieren conexión humana real y natural.</strong>
+      </p>
+    </div>
+
+    <!-- SLIDE 6 (Anteriormente 7) -->
+    <div class="slide slide-auto slide-7" data-slide="6">
+      <div class="slide-num">06 / 10</div>
+      <div class="auto-number">3</div>
+      <div class="deco-line"></div>
+      <div class="pill">Automatización #3</div>
+      <h2>Sugerencias de Comentarios</h2>
+      <p>Solo contenido no funciona, tienes que 'salir' y socializar. Esta automatización monitorea cuentas claves en tu área y te sugiere comentarios de valor para dejar en cuanto publican, maximizando tu visibilidad.</p>
+      <div class="icon-row">
+        <div class="icon-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Socialización estratégica
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 7 (Anteriormente 8) -->
+    <div class="slide slide-auto slide-8" data-slide="7">
+      <div class="slide-num">07 / 10</div>
+      <div class="auto-number">4</div>
+      <div class="deco-line"></div>
+      <div class="pill">Automatización #4</div>
+      <h2>DM a Nuevos Seguidores</h2>
+      <p>Convierte cada nuevo seguidor en una conversación real. Refuerza la relación desde el primer momento, genera confianza e invítalos a conectar contigo para crecer tu red de contactos.</p>
+      <div class="icon-row">
+        <div class="icon-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Bienvenida automatizada
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 8 (Anteriormente 9) -->
+    <div class="slide slide-auto slide-9" data-slide="8">
+      <div class="slide-num">08 / 10</div>
+      <div class="auto-number">5</div>
+      <div class="deco-line"></div>
+      <div class="pill">Automatización #5</div>
+      <h2>Sugiere Iniciadores de Conversación</h2>
+      <p>Pensada para cuando escribes a desconocidos (yo la uso cada día). Crea un primer mensaje personalizado según su perfil y adaptado a tu voz, para abrir la conversación de forma natural.</p>
+      <div class="icon-row">
+        <div class="icon-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Ice-breaker inteligente
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 9 (Anteriormente 10) -->
+    <div class="slide slide-auto slide-10" data-slide="9">
+      <div class="slide-num">09 / 10</div>
+      <div class="auto-number">6</div>
+      <div class="deco-line"></div>
+      <div class="pill">Automatización #6</div>
+      <h2>Asistente de Conversaciones</h2>
+      <p>Tu copiloto para nutrir relaciones y cerrar ventas. Te sugiere respuestas, mensajes de seguimiento y te guía para tener conversaciones productivas que generan resultados reales.</p>
+      <div class="icon-row">
+        <div class="icon-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Cierre estratégico
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 10 – CONCLUSIÓN -->
+    <div class="slide slide-12" data-slide="10">
+      <div class="slide-num">10 / 10</div>
+      <div class="deco-line"></div>
+      <div class="deco-line2"></div>
+      
+      <div class="label">Oportunidad</div>
+
+      <h2>Ahora, tengo una <em>pregunta para ti</em></h2>
+      
+      <h2>Si quisiera regalarte una</h2>
+
+      <p style="font-size: 16px; line-height: 1.6; color: var(--text); opacity: 0.75; max-width: 580px; margin-bottom: 16px;">(y puede que lo haga)</p>
+      
+      <h2><em>¿Cuál elegirías?</em></h2>
+
+      <div class="label" style="margin-top: 48px; border-bottom: 2px solid var(--primary); padding-bottom: 4px; display: inline-block; color: var(--primary); opacity: 1;">
+        Coméntame en comentarios o al privado
+      </div>
+    </div>
+
+  </div><!-- /track -->
+</div><!-- /viewport -->
+
+<!-- NAVIGATION -->
+<div class="nav-row">
+  <button class="nav-btn" id="prev" aria-label="Anterior">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <div class="progress-dots" id="dots"></div>
+  <button class="nav-btn" id="next" aria-label="Siguiente">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+</div>
+
+<!-- DOWNLOAD PANEL -->
+<div class="dl-panel">
+  <div class="dl-row">
+    <button class="dl-btn" id="dl-current">↓ Descargar slide actual</button>
+    <button class="dl-btn outline" id="dl-all">↓ Descargar todas (ZIP)</button>
+  </div>
+  <div id="dl-progress-wrap"><div id="dl-progress-bar"></div></div>
+  <span id="dl-status"></span>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+  const track = document.getElementById('track');
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const dotsContainer = document.getElementById('dots');
+  const totalSlides = slides.length;
+  let current = 0;
+
+  // Build dots
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => goTo(i));
+    dotsContainer.appendChild(d);
+  });
+
+  function goTo(idx) {
+    current = (idx + totalSlides) % totalSlides;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    dotsContainer.querySelectorAll('.dot').forEach((d, i) => {
+      d.classList.toggle('active', i === current);
+    });
+    updateTracker();
+  }
+
+  const trackerList = document.getElementById('tracker-list');
+  const trackerItems = Array.from(document.querySelectorAll('.tracker-item'));
+  const darkSlides = [0, 4]; // Slides 1 and 5 (index based)
+
+  function updateTracker() {
+    // Show items if current slide index >= automation slide index
+    trackerItems.forEach(item => {
+      const triggerIdx = parseInt(item.getAttribute('data-index'));
+      item.classList.toggle('visible', current >= triggerIdx);
+    });
+
+    // Adapt color for dark slides
+    trackerList.classList.toggle('is-dark', darkSlides.includes(current));
+  }
+
+  document.getElementById('prev').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('next').addEventListener('click', () => goTo(current + 1));
+
+  // Keyboard navigation
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') goTo(current + 1);
+    if (e.key === 'ArrowLeft') goTo(current - 1);
+  });
+
+  // Touch / swipe
+  let startX = null;
+  track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', e => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1));
+    startX = null;
+  }, { passive: true });
+
+  // ===== DOWNLOAD HELPERS =====
+  function setStatus(msg) {
+    document.getElementById('dl-status').textContent = msg;
+  }
+  function setProgress(pct) {
+    const wrap = document.getElementById('dl-progress-wrap');
+    const bar = document.getElementById('dl-progress-bar');
+    wrap.style.display = 'block';
+    bar.style.width = pct + '%';
+    if (pct >= 100) setTimeout(() => { wrap.style.display = 'none'; }, 600);
+  }
+
+  async function captureSlide(slideEl) {
+    // Clone tracker to include it in the capture
+    const tracker = document.getElementById('tracker-list');
+    const trackerClone = tracker.cloneNode(true);
+    trackerClone.classList.add('visible-all');
+    
+    // Create a temporary wrapper for the slide to isolate it from track translations
+    const wrapper = document.createElement('div');
+    wrapper.style.position = 'fixed';
+    wrapper.style.top = '-9999px';
+    wrapper.style.left = '-9999px';
+    wrapper.style.width = '1080px';
+    wrapper.style.height = '1440px';
+    wrapper.style.overflow = 'hidden';
+    
+    // Clone the slide and reset any responsive constraints
+    const clone = slideEl.cloneNode(true);
+    clone.style.width = '1080px';
+    clone.style.height = '1440px';
+    clone.style.position = 'relative';
+    clone.style.flex = 'none';
+    clone.style.margin = '0';
+    clone.style.transform = 'none';
+    
+    // Add clones to the temp wrapper
+    wrapper.appendChild(clone);
+    clone.appendChild(trackerClone);
+    document.body.appendChild(wrapper);
+
+    // Capture the isolated wrapper
+    const canvas = await html2canvas(clone, {
+      scale: 1, 
+      useCORS: true,
+      allowTaint: true,
+      backgroundColor: '#f8f4e8', // matching default --bg
+      width: 1080,
+      height: 1440,
+      scrollX: 0,
+      scrollY: 0
+    });
+
+    // Cleanup
+    document.body.removeChild(wrapper);
+    return canvas;
+  }
+
+  // Download current slide
+  document.getElementById('dl-current').addEventListener('click', async () => {
+    setStatus('Generando imagen...');
+    const slideEl = slides[current];
+    const canvas = await captureSlide(slideEl);
+    const link = document.createElement('a');
+    link.download = `slide-${String(current + 1).padStart(2, '0')}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    setStatus('¡Descarga lista!');
+    setTimeout(() => setStatus(''), 2500);
+  });
+
+  // Download all as ZIP
+  document.getElementById('dl-all').addEventListener('click', async () => {
+    const zip = new JSZip();
+    const folder = zip.folder('carousel-slides');
+    const originalSlide = current; 
+    
+    setStatus('Preparando slides...');
+    setProgress(0);
+
+    for (let i = 0; i < totalSlides; i++) {
+      goTo(i); // This ensures tracker updates correctly for each slide
+      await new Promise(r => setTimeout(r, 150)); // allow paint & tracker transitions
+
+      const canvas = await captureSlide(slides[i]);
+      const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+      folder.file(`slide-${String(i + 1).padStart(2, '0')}.png`, blob);
+
+      const pct = Math.round(((i + 1) / totalSlides) * 90);
+      setProgress(pct);
+      setStatus(`Procesando slide ${i + 1} de ${totalSlides}...`);
+    }
+
+    // Restore to original slide
+    goTo(originalSlide);
+
+    setStatus('Comprimiendo archivos...');
+    const zipBlob = await zip.generateAsync({ type: 'blob' }, meta => {
+      setProgress(90 + Math.round(meta.percent * 0.1));
+    });
+
+    const link = document.createElement('a');
+    link.download = 'carousel-automatizaciones-instagram.zip';
+    link.href = URL.createObjectURL(zipBlob);
+    link.click();
+    URL.revokeObjectURL(link.href);
+
+    setProgress(100);
+    setStatus('¡ZIP descargado con éxito!');
+    setTimeout(() => setStatus(''), 3000);
+  });
+</script>
+</body>
+</html>
